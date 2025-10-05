@@ -1,0 +1,119 @@
+.marquee-section {
+  background: #fff;
+  padding: 80px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.marquee-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 50px;
+}
+
+.marquee-title span {
+  color: #2563eb;
+}
+
+.marquee-wrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.marquee-row {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  margin-bottom: 50px; /* ✅ Added more space between rows */
+}
+
+/* ✅ Row 1: Left ➜ Right */
+.marquee-left-to-right {
+  animation: moveLeftToRight 40s linear infinite;
+}
+
+/* ✅ Row 2: Right ➜ Left */
+.marquee-right-to-left {
+  animation: moveRightToLeft 40s linear infinite;
+}
+
+/* ✅ Card Design */
+.marquee-item {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 130px;
+  background: #f8f8f8;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 15px;
+  transition: transform 0.3s ease;
+}
+
+.marquee-item:hover {
+  transform: translateY(-5px);
+}
+
+.marquee-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.marquee-item h4 {
+  font-size: 1rem;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.marquee-item p {
+  font-size: 0.9rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ✅ Animation Keyframes */
+@keyframes moveLeftToRight {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes moveRightToLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* ✅ Fade edges */
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 40%, transparent);
+}
+
+.marquee-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 40%, transparent);
+}
